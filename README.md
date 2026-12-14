@@ -1,34 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abdulqader Al-Shakliah — Personal Website
+
+Bilingual (**English LTR** / **Arabic RTL**) personal business website for **Abdulqader Al-Shakliah** (**عبدالقادر الشكلية**), Software Developer — built with Next.js App Router, pure JavaScript, CSS Modules, and static export.
+
+## Highlights
+
+- **Bilingual (EN / AR):** Full English (LTR) and Arabic (RTL) localization with dedicated typography (`Newsreader` + `IBM Plex Sans` for English; `Noto Naskh Arabic` + `IBM Plex Sans Arabic` for Arabic), localized document metadata, and language-aware hero portraits.
+- **Light & Dark Themes:** Respects OS `prefers-color-scheme` on first visit, persists manual theme selection in `localStorage`, and applies theme + direction before hydration to prevent visual flash.
+- **Minimal Editorial Design System:** Centralized CSS custom properties in `app/styles/tokens.css`, reusable layout/typography primitives in `app/styles/primitives.css`, and an internal design specimen page at `/design-system`.
+- **Modular Sections:** Hero, Services (with inquiry pre-selection), Selected Work (with inline screenshot switcher and keyboard-accessible lightbox), Capabilities & Stack, Experience, About, Working Process, Contact (direct links + localized inquiry form), and Footer.
+- **Static Export:** Configured with `output: 'export'` so `npm run build` outputs a self-contained static site to `out/`.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack, static export)
+- **UI:** React 19, JavaScript
+- **Styling:** CSS Modules + CSS custom properties (no external CSS framework)
+- **Linting:** ESLint (`eslint-config-next`)
+
+## Project Structure
+
+```text
+app/
+├── components/        # Modular page sections and UI components
+├── context/           # LanguageContext (EN/AR) and ThemeContext (Light/Dark)
+├── data/              # Shared site constants and content exports
+├── design-system/     # Internal typography, color, and component specimen (/design-system)
+├── i18n/              # English (en.js) and Arabic (ar.js) content dictionaries
+├── styles/            # Design tokens, base resets, and reusable primitives
+├── icon.png           # App favicon
+├── layout.js          # Root layout, fonts, metadata, and pre-hydration theme/lang script
+└── page.js            # Homepage entry point
+public/
+└── images/            # Active portraits and optimized WebP project screenshots (work/)
+```
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Run the local development server (http://localhost:3000)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Run ESLint checks
+npm run lint
+
+# Build the static production export into out/
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local CV File
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+`CV.pdf` is listed in `.gitignore` so personal documents are not committed to Git. To include the downloadable CV in your local server or static `out/` build, place your file at:
 
-## Learn More
+```text
+public/CV.pdf
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+before running `npm run build`.
