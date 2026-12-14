@@ -68,8 +68,8 @@ export default function Footer({ content, navItems, fullName, monogram, whatsapp
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1-3.3A8.5 8.5 0 1 1 20 11.5Z" />
-                  <path d="M9.5 9.2c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.5c.5 1 1.4 1.9 2.4 2.4l.5-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.5.3-1.4.5-2.6 0-1.5-.6-3.7-2.6-4.4-4.4-.5-1.2-.3-2.1 0-2.6Z" />
+                  <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+                  <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
                 </svg>
                 <span className={styles.ltrValue}>{WHATSAPP_NUMBER_DISPLAY}</span>
               </a>

@@ -95,14 +95,6 @@ export default function ContactSection({
             <p className={styles.directHeading}>{content.directLabel}</p>
             <div className={styles.channels}>
               <div className={styles.channel}>
-                <span className={styles.channelLabel}>{content.emailLabel}</span>
-                <a className={`ed-link ${styles.channelLink}`} href={`mailto:${CONTACT_EMAIL}`}>
-                  <span className={styles.ltrValue}>{CONTACT_EMAIL}</span>
-                  <span className={styles.arrow} aria-hidden="true">↗</span>
-                </a>
-              </div>
-
-              <div className={styles.channel}>
                 <span className={styles.channelLabel}>{content.whatsappLabel}</span>
                 <a
                   className={`ed-link ${styles.channelLink}`}

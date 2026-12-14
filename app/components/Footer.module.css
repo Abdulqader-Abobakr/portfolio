@@ -95,8 +95,8 @@
 }
 
 .contactIcon {
-    width: 0.9375rem;
-    height: 0.9375rem;
+    width: 1rem;
+    height: 1rem;
     flex-shrink: 0;
     color: var(--color-inverted-secondary);
     transition: color var(--duration-fast) var(--ease-standard);
