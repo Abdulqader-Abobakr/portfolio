@@ -35,7 +35,7 @@ export const en = {
     primaryCta: 'Start a project',
     secondaryCta: 'Message on WhatsApp',
     availability: 'Available for local and remote projects',
-    portraitSrc: '/images/cartoon-portrait-en.png',
+    portraitSrc: '/images/cartoon-portrait-en.webp',
     portraitAlt: 'Portrait of Abdulqader Al-Shakliah',
   },
   services: {

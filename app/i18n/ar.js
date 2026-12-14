@@ -35,7 +35,7 @@ export const ar = {
     primaryCta: 'ابدأ مشروعك',
     secondaryCta: 'راسلني عبر واتساب',
     availability: 'متاح للمشاريع المحلية وعن بُعد',
-    portraitSrc: '/images/cartoon-portrait.png',
+    portraitSrc: '/images/cartoon-portrait.webp',
     portraitAlt: 'صورة شخصية لعبدالقادر الشكلية',
   },
   services: {

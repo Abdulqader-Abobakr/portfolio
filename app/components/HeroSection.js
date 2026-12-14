@@ -1,8 +1,13 @@
 import Image from 'next/image';
-import { buildWhatsappUrl } from '../data/siteContent';
+import { buildWhatsappUrl, siteContent } from '../data/siteContent';
 import styles from './HeroSection.module.css';
 
-export default function HeroSection({ content, whatsappPrefill }) {
+const HERO_PORTRAITS = [
+  { locale: 'en', src: siteContent.en.hero.portraitSrc },
+  { locale: 'ar', src: siteContent.ar.hero.portraitSrc },
+];
+
+export default function HeroSection({ content, language = 'en', whatsappPrefill }) {
   return (
     <section id="home" className={`ed-container ${styles.hero}`} aria-labelledby="hero-heading">
       <div className={styles.copy}>
@@ -33,15 +38,26 @@ export default function HeroSection({ content, whatsappPrefill }) {
         <div className={styles.portraitPlate} aria-hidden="true" />
         <div className={styles.portraitFigure}>
           <div className={styles.portraitMotion}>
-            <Image
-              src={content.portraitSrc}
-              alt={content.portraitAlt}
-              width={410}
-              height={672}
-              preload
-              fetchPriority="high"
-              sizes="(max-width: 700px) 74vw, (max-width: 1100px) 36vw, 416px"
-            />
+            {HERO_PORTRAITS.map((portrait) => {
+              const isActive = portrait.locale === language;
+              return (
+                <Image
+                  key={portrait.locale}
+                  src={portrait.src}
+                  alt={isActive ? content.portraitAlt : ''}
+                  aria-hidden={!isActive}
+                  width={410}
+                  height={672}
+                  preload={portrait.locale === 'en'}
+                  loading={portrait.locale === 'en' ? undefined : 'eager'}
+                  fetchPriority={isActive ? 'high' : 'low'}
+                  sizes="(max-width: 700px) 74vw, (max-width: 1100px) 36vw, 416px"
+                  className={`${styles.portraitImg} ${
+                    isActive ? styles.portraitActive : styles.portraitHidden
+                  }`}
+                />
+              );
+            })}
           </div>
         </div>
       </div>

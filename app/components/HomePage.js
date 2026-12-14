@@ -76,6 +76,7 @@ export default function HomePage() {
       <main id="main-content">
         <HeroSection
           content={content.hero}
+          language={language}
           whatsappPrefill={content.contact.whatsappPrefill}
         />
 
