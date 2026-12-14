@@ -40,8 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# personal CV (kept local, excluded from git)
-CV.pdf
+# root duplicate CV (public/CV.pdf is tracked for the website's Download CV button)
+/CV.pdf
 
 # local raw source images (not served by Next.js)
 /images/

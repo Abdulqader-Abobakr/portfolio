@@ -50,12 +50,6 @@ npm run lint
 npm run build
 ```
 
-## Local CV File
+## Downloadable CV
 
-`CV.pdf` is listed in `.gitignore` so personal documents are not committed to Git. To include the downloadable CV in your local server or static `out/` build, place your file at:
-
-```text
-public/CV.pdf
-```
-
-before running `npm run build`.
+The downloadable CV is served statically from `public/CV.pdf` (at `/CV.pdf`). Replace `public/CV.pdf` whenever you want to update the CV published on the site.
