@@ -163,16 +163,16 @@ export const ar = {
         stack: 'React · TypeScript · Tailwind CSS · Vite · IndexedDB · HTML5 Canvas',
         screenshots: [
           {
-            src: '/images/work/receiptly-editor.webp',
-            width: 1600,
-            height: 900,
-            alt: 'لقطة محرر الإيصالات والمعاينة المباشرة في تطبيق Receiptly',
-          },
-          {
             src: '/images/work/receiptly-dashboard.webp',
             width: 1600,
             height: 900,
             alt: 'لقطة لوحة التحكم المالية في تطبيق Receiptly',
+          },
+          {
+            src: '/images/work/receiptly-editor.webp',
+            width: 1600,
+            height: 900,
+            alt: 'لقطة محرر الإيصالات والمعاينة المباشرة في تطبيق Receiptly',
           },
         ],
       },

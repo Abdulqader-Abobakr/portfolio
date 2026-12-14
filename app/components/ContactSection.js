@@ -73,9 +73,9 @@ export default function ContactSection({
     const typeLabel = typeEntry ? typeEntry.label : validTypeId;
     const tpl = content.emailTemplate;
 
-    const subject = encodeURIComponent(`${tpl.subjectPrefix} (${typeLabel}) — ${trimmedName}`);
+    const subject = encodeURIComponent(`${tpl.subjectPrefix} (${typeLabel})`);
     const body = encodeURIComponent(
-      `${tpl.nameHeading}: ${trimmedName}\n${tpl.emailHeading}: ${trimmedEmail}\n${tpl.typeHeading}: ${typeLabel}\n\n${tpl.descriptionHeading}:\n${trimmedMessage}`
+      `${tpl.nameHeading}: ${trimmedName}\n\n${tpl.descriptionHeading}:\n${trimmedMessage}`
     );
     const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 

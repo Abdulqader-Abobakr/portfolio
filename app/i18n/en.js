@@ -164,16 +164,16 @@ export const en = {
         stack: 'React · TypeScript · Tailwind CSS · Vite · IndexedDB · HTML5 Canvas',
         screenshots: [
           {
-            src: '/images/work/receiptly-editor.webp',
-            width: 1600,
-            height: 900,
-            alt: 'Receiptly receipt editor and live preview screenshot',
-          },
-          {
             src: '/images/work/receiptly-dashboard.webp',
             width: 1600,
             height: 900,
             alt: 'Receiptly financial dashboard overview screenshot',
+          },
+          {
+            src: '/images/work/receiptly-editor.webp',
+            width: 1600,
+            height: 900,
+            alt: 'Receiptly receipt editor and live preview screenshot',
           },
         ],
       },
