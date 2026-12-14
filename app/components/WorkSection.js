@@ -15,9 +15,22 @@ export default function WorkSection({ content }) {
     : null;
   const activeShot =
     activeProject && lightbox ? activeProject.screenshots[lightbox.index] || null : null;
+  const isLightboxOpen = Boolean(activeProject && activeShot);
 
   useEffect(() => {
-    if (!lightbox || !activeProject) return undefined;
+    if (!isLightboxOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isLightboxOpen]);
+
+  useEffect(() => {
+    if (!isLightboxOpen || !activeProject) return undefined;
 
     const total = activeProject.screenshots.length;
 
@@ -52,16 +65,11 @@ export default function WorkSection({ content }) {
       }
     }
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeButtonRef.current?.focus();
     window.addEventListener('keydown', handleKeyDown);
-
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [lightbox, activeProject]);
+  }, [isLightboxOpen, activeProject]);
 
   function closeLightbox() {
     setLightbox(null);
@@ -107,7 +115,6 @@ export default function WorkSection({ content }) {
         <div className={styles.grid}>
           {content.projects.map((project) => {
             const slideIndex = getSlideIndex(project.id);
-            const currentShot = project.screenshots[slideIndex] || project.screenshots[0];
             const isMobileTrio = project.layout === 'mobile-trio';
 
             return (
@@ -140,13 +147,25 @@ export default function WorkSection({ content }) {
                       onClick={() => openLightbox(project.id, slideIndex)}
                       aria-label={`${project.title} — ${content.expandLabel}`}
                     >
-                      <Image
-                        src={currentShot.src}
-                        alt={currentShot.alt}
-                        width={currentShot.width}
-                        height={currentShot.height}
-                        sizes="(max-width: 760px) 94vw, 47vw"
-                      />
+                      {project.screenshots.map((shot, idx) => {
+                        const isActive = idx === slideIndex;
+                        return (
+                          <Image
+                            key={shot.src}
+                            src={shot.src}
+                            alt={isActive ? shot.alt : ''}
+                            aria-hidden={!isActive}
+                            width={shot.width}
+                            height={shot.height}
+                            loading="lazy"
+                            fetchPriority={isActive ? 'auto' : 'low'}
+                            sizes="(max-width: 760px) 94vw, 47vw"
+                            className={`${styles.landscapeSlide} ${
+                              isActive ? styles.landscapeSlideActive : styles.landscapeSlideHidden
+                            }`}
+                          />
+                        );
+                      })}
                     </button>
                   )}
 
@@ -236,14 +255,25 @@ export default function WorkSection({ content }) {
             </header>
 
             <div className={styles.lightboxStage}>
-              <Image
-                src={activeShot.src}
-                alt={activeShot.alt}
-                width={activeShot.width}
-                height={activeShot.height}
-                sizes="92vw"
-                className={styles.lightboxImage}
-              />
+              {activeProject.screenshots.map((shot, idx) => {
+                const isActive = idx === lightbox.index;
+                return (
+                  <Image
+                    key={shot.src}
+                    src={shot.src}
+                    alt={isActive ? shot.alt : ''}
+                    aria-hidden={!isActive}
+                    width={shot.width}
+                    height={shot.height}
+                    loading="eager"
+                    fetchPriority={isActive ? 'high' : 'low'}
+                    sizes="92vw"
+                    className={`${styles.lightboxImage} ${
+                      isActive ? styles.lightboxImageActive : styles.lightboxImageHidden
+                    }`}
+                  />
+                );
+              })}
             </div>
 
             {activeProject.screenshots.length > 1 ? (
