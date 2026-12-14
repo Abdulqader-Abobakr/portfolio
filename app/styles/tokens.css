@@ -1,0 +1,281 @@
+/* ==========================================================================
+   Abdulqader Al-Shakliah — Minimal Editorial Design Foundation
+   Stage 1: Centralized Design Tokens
+
+   Canonical Breakpoints (for use in @media rules):
+   - --bp-sm:  480px   (compact mobile)
+   - --bp-md:  700px   (mobile -> tablet transition)
+   - --bp-lg:  980px   (tablet -> desktop transition)
+   - --bp-xl:  1180px  (editorial container max width)
+   ========================================================================== */
+
+:root {
+    color-scheme: light;
+
+    /* 1. Color System — Light Theme (Foundation) */
+    --color-bg: #ebece7;
+    --color-surface: #f7f7f3;
+    --color-surface-subtle: #e2e4de;
+    --color-surface-elevated: #f7f7f3;
+    --color-text: #252823;
+    --color-text-secondary: #747970;
+    --color-accent: #a66b4f;
+    --color-accent-text: #8c553b;
+    --color-accent-hover: #8f593f;
+    --color-accent-subtle: rgba(166, 107, 79, 0.1);
+    --color-accent-contrast: #ffffff;
+
+    /* Inverted Editorial Band */
+    --color-inverted-bg: #252823;
+    --color-inverted-text: #f7f7f3;
+    --color-inverted-secondary: #a8aca4;
+    --color-inverted-accent: #d19b7e;
+    --color-inverted-border: rgba(247, 247, 243, 0.16);
+
+    /* Borders & Separators */
+    --color-border: rgba(37, 40, 35, 0.14);
+    --color-border-subtle: rgba(37, 40, 35, 0.08);
+    --color-border-strong: rgba(37, 40, 35, 0.34);
+
+    /* Chrome, Media & Overlay */
+    --color-header-bg: rgba(235, 236, 231, 0.92);
+    --shadow-ambient: 0 18px 50px rgba(37, 40, 35, 0.09);
+    --color-work-stage:
+        radial-gradient(72% 60% at 50% 24%, rgba(255, 255, 252, 0.72), rgba(255, 255, 252, 0) 76%),
+        linear-gradient(180deg, #f3f3ee 0%, #e4e5df 100%);
+    --color-overlay-bg: rgba(25, 26, 24, 0.94);
+    --color-overlay-text: #f1efe9;
+    --color-overlay-muted: rgba(241, 239, 233, 0.6);
+    --color-overlay-border: rgba(241, 239, 233, 0.16);
+    --color-overlay-border-strong: rgba(241, 239, 233, 0.28);
+
+    /* Editorial Portrait Studio Tones */
+    --portrait-plate: linear-gradient(180deg, #f5f5f1 0%, #e4e5df 100%);
+    --portrait-light: radial-gradient(66% 54% at 50% 24%, rgba(255, 255, 252, 0.78), rgba(255, 255, 252, 0) 74%);
+    --portrait-glow: none;
+    --portrait-border: rgba(37, 40, 35, 0.14);
+    --portrait-offset-border: rgba(37, 40, 35, 0.12);
+
+    /* 2. Typography Families */
+    --font-display-en: var(--font-newsreader), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-sans-en: var(--font-ibm-plex-sans), "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-display-ar: var(--font-arabic-display), "Noto Naskh Arabic", Georgia, serif;
+    --font-sans-ar: var(--font-arabic-sans), "IBM Plex Sans Arabic", "Tahoma", "Arial", sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+    /* Active Language-Aware Families */
+    --font-display: var(--font-display-en);
+    --font-body: var(--font-sans-en);
+
+    /* Font Weights */
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    /* 3. Fluid Editorial Type Scale */
+    --text-display: clamp(2.85rem, 5.6vw, 5.4rem);
+    --text-h1: clamp(2.45rem, 4.8vw, 4.4rem);
+    --text-h2: clamp(1.95rem, 3.6vw, 3.25rem);
+    --text-h3: clamp(1.25rem, 1.7vw, 1.5rem);
+    --text-statement: clamp(1.45rem, 2.5vw, 2.25rem);
+    --text-lead: clamp(1.0625rem, 1.25vw, 1.1875rem);
+    --text-body: 0.96875rem;
+    --text-sm: 0.875rem;
+    --text-xs: 0.78125rem;
+    --text-micro: 0.71875rem;
+
+    /* Line Heights */
+    --leading-display: 1;
+    --leading-heading: 1.08;
+    --leading-subhead: 1.32;
+    --leading-statement: 1.46;
+    --leading-body: 1.72;
+    --leading-ui: 1.4;
+
+    /* Letter Spacing */
+    --tracking-display: -0.032em;
+    --tracking-heading: -0.024em;
+    --tracking-tight: -0.012em;
+    --tracking-normal: 0;
+    --tracking-eyebrow: 0.08em;
+
+    /* Arabic Optical Rhythm Constants */
+    --arabic-display-line-height: 1.32;
+    --arabic-heading-line-height: 1.34;
+    --arabic-body-line-height: 1.82;
+
+    /* 4. Spacing Scale (4px / 8px Architectural Progression) */
+    --space-1: 0.25rem;   /* 4px */
+    --space-2: 0.5rem;    /* 8px */
+    --space-3: 0.75rem;   /* 12px */
+    --space-4: 1rem;      /* 16px */
+    --space-5: 1.25rem;   /* 20px */
+    --space-6: 1.5rem;    /* 24px */
+    --space-8: 2rem;      /* 32px */
+    --space-10: 2.5rem;   /* 40px */
+    --space-12: 3rem;     /* 48px */
+    --space-14: 3.5rem;   /* 56px */
+    --space-16: 4rem;     /* 64px */
+    --space-20: 5rem;     /* 80px */
+    --space-24: 6rem;     /* 96px */
+    --space-28: 7rem;     /* 112px */
+
+    /* Semantic Section & Grid Spacing */
+    --space-section-y: clamp(4.75rem, 8.5vw, 7rem);
+    --space-section-compact: clamp(3rem, 5.5vw, 4.75rem);
+    --space-gutter: 2rem;
+    --space-grid-gap: clamp(1.5rem, 3vw, 2.75rem);
+    --space-heading-gap: clamp(2.25rem, 4.5vw, 3.375rem);
+
+    /* 5. Layout Widths & Typographic Measure */
+    --container-max: 73.75rem;     /* 1180px */
+    --container-wide: 82rem;       /* 1312px */
+    --container-narrow: 52rem;     /* 832px */
+    --measure-display: 45rem;      /* 720px */
+    --measure-statement: 43.75rem; /* 700px */
+    --measure-copy: 35rem;         /* 560px */
+    --measure-narrow: 30.625rem;   /* 490px */
+
+    /* 6. Borders, Hairlines & Radii */
+    --border-width: 1px;
+    --border-width-accent: 2px;
+    --border-hairline: var(--border-width) solid var(--color-border);
+    --border-hairline-subtle: var(--border-width) solid var(--color-border-subtle);
+    --border-hairline-strong: var(--border-width) solid var(--color-border-strong);
+
+    --radius-none: 0px;
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-pill: 999px;
+
+    /* 7. Component Proportions */
+    --header-height: 4.75rem;      /* 76px */
+    --control-height-sm: 2.25rem;  /* 36px */
+    --control-height-md: 2.75rem;  /* 44px */
+    --control-height-lg: 3.125rem; /* 50px */
+    --control-px: 1.25rem;         /* 20px */
+    --wordmark-mark-size: 2.125rem; /* 34px */
+    --status-dot-size: 0.4375rem;  /* 7px */
+    --accent-rule-w: 3rem;         /* 48px */
+    --portrait-max-w: 26rem;       /* 416px */
+    --portrait-ratio: 416 / 516;
+    --media-ratio-landscape: 16 / 10;
+    --media-ratio-editorial: 4 / 3;
+
+    /* 8. Motion & Layering */
+    --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 160ms;
+    --duration-base: 220ms;
+    --duration-slow: 360ms;
+    --duration-reveal: 540ms;
+    --z-base: 1;
+    --z-sticky: 20;
+    --z-overlay: 40;
+
+    /* 9. Breakpoint Reference Tokens */
+    --bp-sm: 480px;
+    --bp-md: 700px;
+    --bp-lg: 980px;
+    --bp-xl: 1180px;
+
+    /* 10. Compatibility Aliases (Preserves Existing Styles During Staged Migration) */
+    --bg: var(--color-bg);
+    --surface: var(--color-surface);
+    --text: var(--color-text);
+    --muted: var(--color-text-secondary);
+    --accent: var(--color-accent);
+    --accent-contrast: var(--color-accent-contrast);
+    --line: var(--color-border);
+    --soft: var(--color-surface-subtle);
+    --header: var(--color-header-bg);
+    --shadow: var(--shadow-ambient);
+    --serif: var(--font-display-en);
+    --sans: var(--font-sans-en);
+    --arabic-display: var(--font-display-ar);
+    --arabic-sans: var(--font-sans-ar);
+}
+
+/* Dark Theme Token Overrides */
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-bg: #191a18;
+    --color-surface: #242521;
+    --color-surface-subtle: #20211e;
+    --color-surface-elevated: #2a2b26;
+    --color-text: #f1efe9;
+    --color-text-secondary: #a5a39a;
+    --color-accent: #c18a6d;
+    --color-accent-text: #c18a6d;
+    --color-accent-hover: #d19b7e;
+    --color-accent-subtle: rgba(193, 138, 109, 0.14);
+    --color-accent-contrast: #191a18;
+
+    --color-inverted-bg: #f1efe9;
+    --color-inverted-text: #191a18;
+    --color-inverted-secondary: #5d6059;
+    --color-inverted-accent: #8c553b;
+    --color-inverted-border: rgba(25, 26, 24, 0.16);
+
+    --color-border: rgba(241, 239, 233, 0.14);
+    --color-border-subtle: rgba(241, 239, 233, 0.08);
+    --color-border-strong: rgba(241, 239, 233, 0.32);
+
+    --color-header-bg: rgba(25, 26, 24, 0.92);
+    --shadow-ambient: 0 18px 50px rgba(0, 0, 0, 0.28);
+    --color-work-stage:
+        radial-gradient(70% 56% at 50% 24%, rgba(193, 138, 109, 0.12), rgba(241, 239, 233, 0.04) 50%, transparent 76%),
+        linear-gradient(180deg, #2b2c27 0%, #20211d 100%);
+
+    --portrait-plate: linear-gradient(180deg, #2c2d28 0%, #21221e 100%);
+    --portrait-light: radial-gradient(66% 54% at 50% 24%, rgba(193, 138, 109, 0.17), rgba(241, 239, 233, 0.04) 48%, transparent 74%);
+    --portrait-glow: radial-gradient(56% 42% at 50% 14%, rgba(193, 138, 109, 0.14), rgba(241, 239, 233, 0.04) 46%, transparent 74%);
+    --portrait-border: rgba(241, 239, 233, 0.15);
+    --portrait-offset-border: rgba(241, 239, 233, 0.1);
+}
+
+/* Arabic Language Optical Scale & Rhythm Overrides */
+html[lang="ar"] {
+    --font-display: var(--font-display-ar);
+    --font-body: var(--font-sans-ar);
+
+    --text-display: clamp(2.35rem, 4.2vw, 3.95rem);
+    --text-h1: clamp(2.1rem, 3.8vw, 3.35rem);
+    --text-h2: clamp(1.75rem, 3.1vw, 2.75rem);
+    --text-h3: clamp(1.25rem, 1.7vw, 1.5rem);
+    --text-statement: clamp(1.35rem, 2.15vw, 1.9rem);
+    --text-lead: clamp(1rem, 1.2vw, 1.125rem);
+    --text-body: 0.96875rem;
+    --text-sm: 0.9375rem;
+    --text-xs: 0.84375rem;
+    --text-micro: 0.78125rem;
+
+    --leading-display: 1.32;
+    --leading-heading: 1.34;
+    --leading-subhead: 1.42;
+    --leading-statement: 1.78;
+    --leading-body: 1.82;
+    --leading-ui: 1.55;
+
+    --tracking-display: 0;
+    --tracking-heading: 0;
+    --tracking-tight: 0;
+    --tracking-eyebrow: 0;
+}
+
+/* Responsive Token Adjustments */
+@media (max-width: 980px) {
+    :root {
+        --space-gutter: 1.25rem;
+    }
+}
+
+@media (max-width: 700px) {
+    :root {
+        --space-gutter: 1rem;
+        --header-height: 4.125rem;
+        --space-section-y: 4.75rem;
+    }
+}

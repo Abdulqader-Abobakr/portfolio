@@ -1,0 +1,203 @@
+.hero {
+    min-height: calc(100svh - var(--header-height));
+    max-height: 52rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: center;
+    gap: var(--space-12);
+    padding-block: var(--space-14);
+}
+
+.copy {
+    max-width: var(--measure-display);
+}
+
+.byline {
+    margin-bottom: var(--space-5);
+}
+
+.title {
+    max-width: var(--measure-display);
+}
+
+.intro {
+    margin-top: var(--space-6);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+}
+
+.arrow {
+    display: inline-block;
+    transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+:global(html[dir="rtl"]) .arrow {
+    transform: scaleX(-1);
+}
+
+.availability {
+    margin-top: var(--space-8);
+}
+
+/* Architectural Portrait Stage (preserves natural proportions & transparency, no image filters) */
+.portraitFrame {
+    position: relative;
+    width: min(100%, var(--portrait-max-w), max(17.5rem, calc((100svh - 11.875rem) * 0.806)));
+    aspect-ratio: var(--portrait-ratio);
+    align-self: center;
+    justify-self: end;
+    margin-inline-end: 10px;
+    isolation: isolate;
+}
+
+.portraitFrame::before {
+    content: "";
+    position: absolute;
+    inset: -6% -8% 18% -8%;
+    z-index: 0;
+    background: var(--portrait-glow);
+    pointer-events: none;
+}
+
+.portraitFrame::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(9.5% + 10px) -10px;
+    inset-inline: 10px -10px;
+    z-index: 0;
+    border: var(--border-width) solid var(--portrait-offset-border);
+    pointer-events: none;
+    transition:
+        transform var(--duration-slow) var(--ease-editorial),
+        border-color var(--duration-base) var(--ease-standard);
+}
+
+.portraitPlate {
+    position: absolute;
+    inset: 9.5% 0 0 0;
+    z-index: 1;
+    background: var(--portrait-light), var(--portrait-plate);
+    border: var(--border-width) solid var(--portrait-border);
+    transition:
+        background var(--duration-base) var(--ease-standard),
+        border-color var(--duration-base) var(--ease-standard);
+}
+
+.portraitPlate::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: -1px;
+    bottom: -1px;
+    width: var(--accent-rule-w);
+    height: var(--border-width-accent);
+    background-color: var(--color-accent);
+    pointer-events: none;
+}
+
+.portraitFigure {
+    position: absolute;
+    inset: 0 1px 1px 1px;
+    z-index: 2;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.portraitMotion {
+    height: 98%;
+    max-width: 92%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    animation: portraitReveal var(--duration-reveal) var(--ease-editorial) both;
+}
+
+.portraitFigure img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    transform-origin: bottom center;
+    transition: transform var(--duration-slow) var(--ease-editorial);
+}
+
+@media (hover: hover) {
+    .portraitFrame:hover .portraitFigure img {
+        transform: scale(1.018);
+    }
+
+    .portraitFrame:hover::after {
+        transform: translate(3px, 3px);
+    }
+
+    :global(html[dir="rtl"]) .portraitFrame:hover::after {
+        transform: translate(-3px, 3px);
+    }
+}
+
+@keyframes portraitReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 980px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+        gap: var(--space-8);
+    }
+
+    .portraitFrame {
+        width: min(100%, 21.25rem);
+    }
+}
+
+@media (max-width: 700px) {
+    .hero {
+        min-height: calc(100svh - var(--header-height));
+        max-height: none;
+        grid-template-columns: 1fr;
+        align-content: center;
+        gap: var(--space-8);
+        padding-block: var(--space-8) var(--space-12);
+    }
+
+    .byline {
+        margin-bottom: var(--space-3);
+    }
+
+    .intro {
+        margin-top: var(--space-4);
+    }
+
+    .actions {
+        margin-top: var(--space-6);
+    }
+
+    .availability {
+        margin-top: var(--space-5);
+    }
+
+    .portraitFrame {
+        width: min(76vw, 18.75rem);
+        aspect-ratio: var(--portrait-ratio);
+        justify-self: center;
+        margin-inline-end: 0;
+        margin-bottom: 10px;
+    }
+}

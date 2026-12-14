@@ -1,0 +1,8 @@
+/* ==========================================================================
+   Global Styles Entry
+   Foundation tokens, base rules, and editorial primitives live in:
+   - app/styles/tokens.css
+   - app/styles/base.css
+   - app/styles/primitives.css
+   Section-specific styling is scoped via CSS Modules in app/components/.
+   ========================================================================== */

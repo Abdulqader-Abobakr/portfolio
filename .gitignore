@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# personal CV (kept local, excluded from git)
+CV.pdf
+
+# local raw source images (not served by Next.js)
+/images/
