@@ -43,7 +43,7 @@ export const metadata = {
   title: 'Abdulqader Al-Shakliah | Software Developer',
   description:
     'Web, mobile, backend, and custom software development services for businesses, startups, and individuals.',
-  metadataBase: new URL('https://abdulqader-alshakliah.pages.dev'),
+  metadataBase: new URL('https://abdulqader-abobakr.github.io'),
   alternates: {
     canonical: '/',
   },
