@@ -95,7 +95,7 @@ export const en = {
   work: {
     eyebrow: 'Selected Work',
     title: 'Selected projects.',
-    intro: 'Four real software applications built across mobile, web, and full-stack platforms.',
+    intro: 'Real software applications built across mobile, web, and full-stack platforms.',
     expandLabel: 'Inspect',
     closeLabel: 'Close',
     prevLabel: 'Previous screenshot',
